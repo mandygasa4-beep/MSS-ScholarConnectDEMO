@@ -1,0 +1,190 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #222;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #ebc20b;
+  color: rgb(17, 17, 17);
+  padding: 1rem;
+  text-align: center;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 0.25rem;
+}html {
+  scroll-behavior: smooth;
+}
+
+
+.slideshow {
+  position: relative;
+  height: 60vh;
+  min-height: 300px;
+  overflow: hidden;
+  background-color: #ccb90c;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2ms ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slideshow-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+section {
+  padding: 2rem 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.grade-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.grade-card {
+  background-color: #b4a51a;
+  border-left: 5px solid #ac6b0a;
+  padding: 1rem;
+  border-radius: 6px;
+}
+.news-item {
+  border-bottom: 1px solid #ddd;
+  padding: 0.5rem 0;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #e4c206;
+  color: rgb(7, 7, 7);
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.slideshow-text .btn {
+  background-color: white;
+  color: #1b3a6b;
+  margin-top: 1rem;
+}
+
+.btn.whatsapp {
+  background-color: #25d366;
+  color: white;
+}
+
+footer {
+  background-color: #01060f;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+.staff-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #e2f10b;
+}
+
+.staff-card img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #090a0c;
+}
+
+.staff-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.staff-info h3 {
+  margin: 0;
+}
+
+.role {
+  color: #0f0f0f;
+  font-weight: bold;
+  margin: 0.25rem 0 0.5rem;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #080808;
+  color: #ecc30b;
+}
+.donate-btn {
+  background-color: #111;
+  color: #ebc10c;
+}
+
+.eft-box {
+  background-color: #fdf6d8;
+  border-left: 5px solid #ebc10c;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 1.5rem;
+}
+
+.eft-box p {
+  margin: 0.25rem 0;
+}
