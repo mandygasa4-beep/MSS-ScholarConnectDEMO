@@ -188,3 +188,208 @@ th {
 .eft-box p {
   margin: 0.25rem 0;
 }
+.share-tab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 100;
+  background-color: #ebc10c;
+  color: #111;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.share-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.5rem;
+  z-index: 100;
+  width: 220px;
+  background-color: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.share-panel[hidden] {
+  display: none;
+}
+
+.share-panel h3 {
+  margin: 0 0 0.5rem;
+}
+
+.share-link {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #f4f6fa;
+  color: #111;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  text-decoration: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#share-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+/* ---------- Make it lively ---------- */
+body {
+  background-color: #fffdf5;
+}
+
+header {
+  background: linear-gradient(135deg, #ebc10c, #f8dc55);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+  margin: 0;
+  color: #111;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Full-width coloured bands, with the text kept in a centred column */
+main section {
+  max-width: none;
+  margin: 0;
+  padding: 3rem max(1rem, calc((100% - 800px) / 2));
+  background-color: #ffffff;
+}
+
+main section:nth-of-type(even) {
+  background-color: #fff6d6;
+}
+
+/* Yellow accent line under every heading */
+main h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+}
+
+main h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #ebc10c;
+  border-radius: 2px;
+  margin-top: 0.4rem;
+}
+
+/* Admissions: dark band */
+#admissions {
+  background-color: #1f2430;
+  color: #ffffff;
+}
+
+#admissions .btn {
+  background-color: #ebc10c;
+  color: #111;
+}
+
+/* Donate: yellow band */
+#donate {
+  background-color: #ebc10c;
+}
+
+#donate h2::after {
+  background-color: #111;
+}
+
+#donate .eft-box {
+  background-color: #ffffff;
+  border-left-color: #111;
+}
+
+/* Cards */
+.staff-card {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.grade-card {
+  background-color: #ffffff;
+  border-left-color: #ebc10c;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s;
+}
+
+.grade-card:hover {
+  transform: translateY(-4px);
+}
+
+.news-item {
+  background-color: #ffffff;
+  border-bottom: none;
+  border-left: 5px solid #ebc10c;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+table {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+th {
+  background-color: #ebc10c;
+  color: #111;
+}
+
+/* Buttons */
+.btn {
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+footer {
+  background-color: #111;
+  color: #ebc10c;
+}
+
+/* Optional: sections fade in as you scroll (works with the small script below) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
