@@ -110,23 +110,11 @@
     </section>
     
     </section>
-         <section id="news">
+            <section id="news">
       <h2>News and Events</h2>
-      <article class="news-item">
-        <h3>Next Academic Year Applications</h3>
-        <p>Date: to be announced</p>
-       <p>Apply early to secure a place for your child. Contact the school office for the application form.</p>
-</article>
-      <article class="news-item">
-        <h3>Open Day</h3>
-        <p>Date: to be announced</p>
-        <p>Come and meet our teachers and tour the school.</p>
-      </article>
-      <article class="news-item">
-        <h3>Sports Day</h3>
-        <p>Date: to be announced</p>
-        <p>A fun day of races and games for all grades.</p>
-      </article>
+      <div id="news-list">
+        <p>Loading news...</p>
+      </div>
     </section>
 
     <section id="contact">
@@ -151,6 +139,71 @@
             <a class="btn" href="#donate">Donate</a>
     </div>
   </div>
+         const NEWS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTGoX7DM8Y6KVGCeQPZkMDOcam6UvgUOGk29GPbM8r8yMFdtPE2yUxc2kmSq0r9Iv-hlV9OWwoBWlPS/pub?gid=0&single=true&output=csv";
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+          else if (c === '"') { inQuotes = false; }
+          else { field += c; }
+        } else if (c === '"') {
+          inQuotes = true;
+        } else if (c === ",") {
+          row.push(field); field = "";
+        } else if (c === "\n") {
+          row.push(field); rows.push(row); row = []; field = "";
+        } else if (c !== "\r") {
+          field += c;
+        }
+      }
+      if (field !== "" || row.length > 0) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    async function loadNews() {
+      const list = document.getElementById("news-list");
+      try {
+        const response = await fetch(NEWS_CSV_URL);
+        const text = await response.text();
+        const rows = parseCSV(text).slice(1).filter(function (r) {
+          return r[0] && r[0].trim() !== "";
+        });
+
+        list.innerHTML = "";
+        if (rows.length === 0) {
+          list.textContent = "No news at the moment. Please check back soon.";
+          return;
+        }
+
+        rows.forEach(function (r) {
+          const article = document.createElement("article");
+          article.className = "news-item";
+
+          const title = document.createElement("h3");
+          title.textContent = r[0];
+
+          const date = document.createElement("p");
+          date.textContent = "Date: " + (r[1] || "");
+
+          const description = document.createElement("p");
+          description.textContent = r[2] || "";
+
+          article.append(title, date, description);
+          list.appendChild(article);
+        });
+      } catch (error) {
+        list.textContent = "News could not be loaded right now. Please contact the school office.";
+      }
+    }
+
+    loadNews();
 
     
   </main>
