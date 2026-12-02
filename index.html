@@ -8,6 +8,86 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
+  <script>
+    /* ---------- Slideshow ---------- */
+    const slides = document.querySelectorAll(".slide");
+    let current = 0;
+
+    setInterval(function () {
+      slides[current].classList.remove("active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("active");
+    }, 4000);
+
+    /* ---------- News from Google Sheet ---------- */
+    const NEWS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTGoX7DM8Y6KVGCeQPZkMDOcam6UvgUOGk29GPbM8r8yMFdtPE2yUxc2kmSq0r9Iv-hlV9OWwoBWlPS/pub?gid=0&single=true&output=csv";
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+          else if (c === '"') { inQuotes = false; }
+          else { field += c; }
+        } else if (c === '"') {
+          inQuotes = true;
+        } else if (c === ",") {
+          row.push(field); field = "";
+        } else if (c === "\n") {
+          row.push(field); rows.push(row); row = []; field = "";
+        } else if (c !== "\r") {
+          field += c;
+        }
+      }
+      if (field !== "" || row.length > 0) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    async function loadNews() {
+      const list = document.getElementById("news-list");
+      try {
+        const response = await fetch(NEWS_CSV_URL);
+        const text = await response.text();
+        const rows = parseCSV(text).slice(1).filter(function (r) {
+          return r[0] && r[0].trim() !== "";
+        });
+
+        list.innerHTML = "";
+        if (rows.length === 0) {
+          list.textContent = "No news at the moment. Please check back soon.";
+          return;
+        }
+
+        rows.forEach(function (r) {
+          const article = document.createElement("article");
+          article.className = "news-item";
+
+          const title = document.createElement("h3");
+          title.textContent = r[0];
+
+          const date = document.createElement("p");
+          date.textContent = "Date: " + (r[1] || "");
+
+          const description = document.createElement("p");
+          description.textContent = r[2] || "";
+
+          article.append(title, date, description);
+          list.appendChild(article);
+        });
+      } catch (error) {
+        list.textContent = "News could not be loaded right now. Please contact the school office.";
+      }
+    }
+
+    loadNews();
+  </script>
+</body>
+</html>
 <body>
 
   <header>
@@ -23,6 +103,7 @@
       <a href="#contact">Contact</a>
     </nav>
   </header>
+
 
   <main> 
     <section id="about">
@@ -128,9 +209,9 @@
       </div>
     </section>
       <div class="slideshow">
-    <img class="slide active" src="images/school1.jpg.png" alt="The school building">
-    <img class="slide" src="images/school2.jpg.png" alt="Learners in a classroom">
-    <img class="slide" src="images/school3.jpg.png" alt="The school sports field">
+   <img class="slide" src="images/school2.jpg.jpeg" alt="Learners in a classroom">
+<img class="slide" src="images/school3.jpg.jpeg" alt="The school sports field">
+ <div class="slideshow">
 
     <div class="slideshow-text">
       <h2>Aim for perfection.</h2>
@@ -138,73 +219,9 @@
             <a class="btn" href="#admissions">Apply Now</a>
             <a class="btn" href="#donate">Donate</a>
     </div>
+  
   </div>
-         const NEWS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTGoX7DM8Y6KVGCeQPZkMDOcam6UvgUOGk29GPbM8r8yMFdtPE2yUxc2kmSq0r9Iv-hlV9OWwoBWlPS/pub?gid=0&single=true&output=csv";
-
-    function parseCSV(text) {
-      const rows = [];
-      let row = [];
-      let field = "";
-      let inQuotes = false;
-
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        if (inQuotes) {
-          if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-          else if (c === '"') { inQuotes = false; }
-          else { field += c; }
-        } else if (c === '"') {
-          inQuotes = true;
-        } else if (c === ",") {
-          row.push(field); field = "";
-        } else if (c === "\n") {
-          row.push(field); rows.push(row); row = []; field = "";
-        } else if (c !== "\r") {
-          field += c;
-        }
-      }
-      if (field !== "" || row.length > 0) { row.push(field); rows.push(row); }
-      return rows;
-    }
-
-    async function loadNews() {
-      const list = document.getElementById("news-list");
-      try {
-        const response = await fetch(NEWS_CSV_URL);
-        const text = await response.text();
-        const rows = parseCSV(text).slice(1).filter(function (r) {
-          return r[0] && r[0].trim() !== "";
-        });
-
-        list.innerHTML = "";
-        if (rows.length === 0) {
-          list.textContent = "No news at the moment. Please check back soon.";
-          return;
-        }
-
-        rows.forEach(function (r) {
-          const article = document.createElement("article");
-          article.className = "news-item";
-
-          const title = document.createElement("h3");
-          title.textContent = r[0];
-
-          const date = document.createElement("p");
-          date.textContent = "Date: " + (r[1] || "");
-
-          const description = document.createElement("p");
-          description.textContent = r[2] || "";
-
-          article.append(title, date, description);
-          list.appendChild(article);
-        });
-      } catch (error) {
-        list.textContent = "News could not be loaded right now. Please contact the school office.";
-      }
-    }
-
-    loadNews();
-
+    
     
   </main>
     <footer>
